@@ -66,13 +66,14 @@ public class Commodities {
             if (finalResult != null) {
                 String itemApi = "https://us.api.blizzard.com/data/wow/item/" + finalResult.getId() + "?namespace=static-us&locale=en_US&access_token=EUlHqbp1xTiBVNQCCqzFYbf369hWhDhtqb";
                 URL itemUrl = new URL(itemApi);
-                connection = (HttpURLConnection) itemUrl.openConnection();
-                ItemResponse itemResponse = objectMapper.readValue(connection.getInputStream(), ItemResponse.class);
+                HttpURLConnection itemConnection = (HttpURLConnection) itemUrl.openConnection();
+
+                ItemResponse itemResponse = objectMapper.readValue(itemConnection.getInputStream(), ItemResponse.class);
                 finalResult.setName(itemResponse.getName());
+                itemConnection.disconnect();
             }
             System.out.println(finalResult);
 
-            // Close the connection
             connection.disconnect();
         } catch (Exception e) {
             e.printStackTrace();
