@@ -13,7 +13,7 @@ import java.util.Set;
 
 public class Commodities {
 
-    static final String API_URL = "https://eu.api.blizzard.com/data/wow/auctions/commodities?namespace=dynamic-eu&locale=en_US&access_token=EUrXvei73v4wJfSLd1kHC2Yr2KoekOIIJU";
+    static final String API_URL = "https://eu.api.blizzard.com/data/wow/auctions/commodities?namespace=dynamic-eu&locale=en_US&access_token=";
 
 
     public static void main(String[] args) {
