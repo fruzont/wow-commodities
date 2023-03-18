@@ -45,6 +45,6 @@ public class FinalResult {
 
     public String toString() {
         Price price = new Price();
-        return "The cheapest item you can buy is " + name + ".\nQuantity: " + quantity + "\nTotal Price: " + price.calcPrice(totalPrice);
+        return "The cheapest item you can buy is \"" + name + "\".\nQuantity: " + quantity + "\nTotal Price: " + price.calcPrice(totalPrice);
     }
 }
