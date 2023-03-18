@@ -1,8 +1,5 @@
 import com.fasterxml.jackson.databind.ObjectMapper;
-import model.Auction;
-import model.CommoditiesResponse;
-import model.FinalResult;
-import model.Item;
+import model.*;
 
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -13,8 +10,7 @@ import java.util.Set;
 
 public class Commodities {
 
-    static final String API_URL = "https://eu.api.blizzard.com/data/wow/auctions/commodities?namespace=dynamic-eu&locale=en_US&access_token=";
-
+    static final String API_URL = "https://eu.api.blizzard.com/data/wow/auctions/commodities?namespace=dynamic-eu&locale=en_US&access_token=EUlHqbp1xTiBVNQCCqzFYbf369hWhDhtqb";
 
     public static void main(String[] args) {
         try {
@@ -61,11 +57,18 @@ public class Commodities {
                     cheapestTotalPrice = itemTotalPrice;
                     Item currentItem = currentAuction.getItem();
                     finalResult = new FinalResult(
-                            currentItem.getId(),
+                            (int) currentItem.getId(),
                             itemTotalQuantity,
                             itemTotalPrice
                     );
                 }
+            }
+            if (finalResult != null) {
+                String itemApi = "https://us.api.blizzard.com/data/wow/item/" + finalResult.getId() + "?namespace=static-us&locale=en_US&access_token=EUlHqbp1xTiBVNQCCqzFYbf369hWhDhtqb";
+                URL itemUrl = new URL(itemApi);
+                connection = (HttpURLConnection) itemUrl.openConnection();
+                ItemResponse itemResponse = objectMapper.readValue(connection.getInputStream(), ItemResponse.class);
+                finalResult.setName(itemResponse.getName());
             }
             System.out.println(finalResult);
 
