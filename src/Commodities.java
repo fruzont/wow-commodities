@@ -1,12 +1,15 @@
-import com.fasterxml.jackson.databind.ObjectMapper;
-import model.*;
+import model.Auction;
+import model.CheapestItem;
+import model.CommoditiesResponse;
+import model.Item;
 
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
+
+import static model.ApiCommunication.getCommodities;
+import static model.ApiCommunication.setItemName;
 
 public class Commodities {
 
@@ -14,29 +17,10 @@ public class Commodities {
 
     public static void main(String[] args) {
         try {
-            // Construct the API URL
-            URL url = new URL(API_URL);//todo create a separate class for api communication
-            // Create a connection to the API URL
-            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-            connection.setRequestMethod("GET"); //todo read about request methods
-
-            ObjectMapper objectMapper = new ObjectMapper();
-            // Parse the response JSON data into a Java object using the Jackson API
-            CommoditiesResponse response = objectMapper.readValue(connection.getInputStream(), CommoditiesResponse.class);
-            connection.disconnect();
-
+            CommoditiesResponse response = getCommodities();
             HashMap<Long, List<Auction>> items = buildItemsMap(response);
             CheapestItem cheapestItem = findCheapestItem(items);
-
-            if (cheapestItem != null) {
-                String itemApi = String.format("https://us.api.blizzard.com/data/wow/item/%d?namespace=static-us&locale=en_US&access_token=EUlHqbp1xTiBVNQCCqzFYbf369hWhDhtqb", cheapestItem.getId());
-                URL itemUrl = new URL(itemApi); //todo read about url components
-                HttpURLConnection itemConnection = (HttpURLConnection) itemUrl.openConnection();
-
-                ItemResponse itemResponse = objectMapper.readValue(itemConnection.getInputStream(), ItemResponse.class);
-                cheapestItem.setName(itemResponse.getName());
-                itemConnection.disconnect();
-            }
+            setItemName(cheapestItem);
             System.out.println(cheapestItem);
         } catch (Exception e) {
             e.printStackTrace();
