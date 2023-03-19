@@ -1,31 +1,26 @@
-import model.Auction;
-import model.CheapestItem;
-import model.CommoditiesResponse;
-import model.Item;
+import model.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 
-import static model.ApiCommunication.getCommodities;
-import static model.ApiCommunication.setItemName;
-
 public class Commodities {
-
-    static final String API_URL = "https://eu.api.blizzard.com/data/wow/auctions/commodities?namespace=dynamic-eu&locale=en_US&access_token=EUlHqbp1xTiBVNQCCqzFYbf369hWhDhtqb";
-
     public static void main(String[] args) {
         try {
-            CommoditiesResponse response = getCommodities();
+            BlizzardRestClient blizzardRestClient = new BlizzardRestClient();
+            CommoditiesResponse response = blizzardRestClient.fetchCommodities();
             HashMap<Long, List<Auction>> items = buildItemsMap(response);
+
             CheapestItem cheapestItem = findCheapestItem(items);
-            setItemName(cheapestItem);
+            String cheapestItemName = blizzardRestClient.fetchItemName(cheapestItem);
+            cheapestItem.setName(cheapestItemName);
             System.out.println(cheapestItem);
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
+
     private static HashMap<Long, List<Auction>> buildItemsMap(CommoditiesResponse response) {
         List<Auction> auctions = response.getAuctions();
         HashMap<Long, List<Auction>> items = new HashMap<>();
@@ -43,18 +38,15 @@ public class Commodities {
 
     private static CheapestItem findCheapestItem(HashMap<Long, List<Auction>> items) {
         long cheapestTotalPrice = Long.MAX_VALUE;
-        Set<Long> keys = items.keySet();
         CheapestItem cheapestItem = null;
 
+        Set<Long> keys = items.keySet();
         for (long key : keys) { //go through each commodity item on the auction house
             List<Auction> itemAuctions = items.get(key); //the list of auctions for the item we are looking at
             long itemTotalQuantity = 0;
             long itemTotalPrice = 0;
 
-
             for (Auction itemAuction : itemAuctions) { //go through each item's auctions
-
-                //a particular auction of the item we are looking at
                 itemTotalQuantity += itemAuction.getQuantity();
                 itemTotalPrice += itemAuction.getQuantity() * itemAuction.getUnitPrice(); //add its price to the total sum
             }
@@ -65,6 +57,9 @@ public class Commodities {
                         itemTotalQuantity,
                         itemTotalPrice
                 );
+//                List<CheapestItem> cheapestItemList = new ArrayList<>();
+//                cheapestItemList.add(cheapestItem); //todo list of cheapest items
+
             }
         }
         return cheapestItem;
