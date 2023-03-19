@@ -1,28 +1,30 @@
 package model;
 
-public class FinalResult {
+public class CheapestItem {
     private String name;
-    private int id;
+    private long id;
     private long quantity;
     private long totalPrice;
 
-    public String getName() {
-        return name;
-    }
-    public void setName(String name) {
-        this.name = name;
-    }
-    public FinalResult(int id, long quantity, long totalPrice) {
+    public CheapestItem(long id, long quantity, long totalPrice) {
         this.id = id;
         this.quantity = quantity;
         this.totalPrice = totalPrice;
     }
 
-    public int getId() {
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 
@@ -33,7 +35,6 @@ public class FinalResult {
     public void setQuantity(long quantity) {
         this.quantity = quantity;
     }
-
 
     public double getTotalPrice() {
         return totalPrice;

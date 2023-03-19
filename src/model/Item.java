@@ -10,7 +10,11 @@ public class Item {
     public void setId(long id) {
         this.id = id;
     }
+
+    @Override
     public String toString() {
-        return "Item ID: " + id; //todo read about string.format
+        return "Item{" +
+                "id=" + id +
+                '}';
     }
 }

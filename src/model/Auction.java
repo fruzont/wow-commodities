@@ -16,7 +16,6 @@ public class Auction {
     @JsonProperty("time_left")
     private String timeLeft;
 
-    // id
     public long getId() {
         return id;
     }
@@ -25,7 +24,6 @@ public class Auction {
         this.id = id;
     }
 
-    // item
     public Item getItem() {
         return item;
     }
@@ -34,7 +32,6 @@ public class Auction {
         this.item = item;
     }
 
-    // quantity
     public long getQuantity() {
         return quantity;
     }
@@ -43,7 +40,6 @@ public class Auction {
         this.quantity = quantity;
     }
 
-    // unitPrice
     public long getUnitPrice() {
         return unitPrice;
     }
@@ -52,7 +48,6 @@ public class Auction {
         this.unitPrice = unitPrice;
     }
 
-    // timeLeft
     public String getTimeLeft() {
         return timeLeft;
     }
@@ -61,7 +56,14 @@ public class Auction {
         this.timeLeft = timeLeft;
     }
 
+    @Override
     public String toString() {
-        return "Auction ID: " + id + " Item ID: " + item + " Quantity: " + quantity + " Unit Price: " + unitPrice + " Time Left: " + timeLeft;
+        return "Auction{" +
+                "id=" + id +
+                ", item=" + item +
+                ", quantity=" + quantity +
+                ", unitPrice=" + unitPrice +
+                ", timeLeft='" + timeLeft + '\'' +
+                '}';
     }
 }
