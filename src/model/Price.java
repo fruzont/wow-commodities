@@ -45,23 +45,18 @@ public class Price {
         return gold + " gold, " + silver + " silver, " + copper + " copper";
     }
 
-    public Price calcPrice(long copperPrice) {
+    public Price calcPrice(int copperPrice) {
         int gold = 0;
         int silver = 0;
         int copper = 0;
 
-        while (copperPrice != 0) {
-            if (copperPrice >= 10000) {
-                gold++;
-                copperPrice -= 10000;
-            } else if (copperPrice >= 100) {
-                silver++;
-                copperPrice -= 100;
-            } else {
-                copper = (int) copperPrice;
-                copperPrice = 0;
-            }
-        }
+        gold = copperPrice / 10000;
+        int remainingCopper = copperPrice - gold * 10000;
+
+        silver = remainingCopper / 100;
+        remainingCopper -= silver * 100;
+
+        copper = remainingCopper;
 
         return new Price(gold, silver, copper);
     }
