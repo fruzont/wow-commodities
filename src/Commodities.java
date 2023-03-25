@@ -1,5 +1,8 @@
+import com.fasterxml.jackson.databind.ObjectMapper;
 import model.*;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -10,6 +13,7 @@ public class Commodities {
         try {
             BlizzardRestClient blizzardRestClient = new BlizzardRestClient();
             CommoditiesResponse response = blizzardRestClient.fetchCommodities();
+//            CommoditiesResponse response = getMockCommodities();
             HashMap<Long, List<Auction>> items = buildItemsMap(response);
 
             CheapestItem cheapestItem = findCheapestItem(items);
@@ -63,5 +67,15 @@ public class Commodities {
             }
         }
         return cheapestItem;
+    }
+
+    private static CommoditiesResponse getMockCommodities() {
+        ObjectMapper objectMapper = new ObjectMapper();
+        try {
+            return objectMapper.readValue(new File("commodities.json"), CommoditiesResponse.class);
+        } catch (IOException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
     }
 }

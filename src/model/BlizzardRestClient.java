@@ -12,12 +12,12 @@ import java.net.http.HttpResponse;
 import java.util.Base64;
 
 public class BlizzardRestClient {
-    ObjectMapper objectMapper = new ObjectMapper();
-    String token;
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final String token;
 
-    {
+    public BlizzardRestClient() {
         try {
-            token = getAccessToken();
+            this.token = getAccessToken();
         } catch (IOException | InterruptedException e) {
             throw new RuntimeException(e);
         }
@@ -60,6 +60,9 @@ public class BlizzardRestClient {
                 .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        return response.body().split(",")[0].split(":")[1].replaceAll("\"", "");
+        return response.body()
+                .split(",")[0]
+                .split(":")[1]
+                .replaceAll("\"", "");
     }
 }
