@@ -36,15 +36,13 @@ public class BlizzardRestClient {
         return response;
     }
 
-    public void fetchItemName(ArrayList<CheapestItem> cheapestItemsList) throws IOException {
-        long id = 0;
-        String itemApi = String.format("https://eu.api.blizzard.com/data/wow/item/%d?namespace=static-eu&locale=en_US&access_token=%s", id, token);
-        URL itemUrl = new URL(itemApi); //todo read about url components
-        HttpURLConnection itemConnection = (HttpURLConnection) itemUrl.openConnection();
-
-        ItemResponse itemResponse = objectMapper.readValue(itemConnection.getInputStream(), ItemResponse.class);
+    public void setCheapestItemNames(ArrayList<CheapestItem> cheapestItemsList) throws IOException {
         for (CheapestItem currentCheapestItem : cheapestItemsList) {
-            id = currentCheapestItem.getId();
+            long id = currentCheapestItem.getId();
+            String itemApi = String.format("https://eu.api.blizzard.com/data/wow/item/%d?namespace=static-eu&locale=en_US&access_token=%s", id, token);
+            URL itemUrl = new URL(itemApi); //todo read about url components
+            HttpURLConnection itemConnection = (HttpURLConnection) itemUrl.openConnection();
+            ItemResponse itemResponse = objectMapper.readValue(itemConnection.getInputStream(), ItemResponse.class);
             currentCheapestItem.setName(itemResponse.getName());
         }
     }

@@ -9,12 +9,12 @@ public class Commodities {
     public static void main(String[] args) {
         try {
             BlizzardRestClient blizzardRestClient = new BlizzardRestClient();
-            CommoditiesResponse response = blizzardRestClient.fetchCommodities();
-            //CommoditiesResponse response = getMockCommodities();
+            //CommoditiesResponse response = blizzardRestClient.fetchCommodities();
+            CommoditiesResponse response = getMockCommodities();
             HashMap<Long, List<Auction>> items = buildItemsMap(response);
 
             ArrayList<CheapestItem> cheapestItemList = findCheapestItems(items);
-            blizzardRestClient.fetchItemName(cheapestItemList);
+            blizzardRestClient.setCheapestItemNames(cheapestItemList);
             System.out.println(cheapestItemList);
         } catch (Exception e) {
             e.printStackTrace();
