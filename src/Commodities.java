@@ -3,23 +3,19 @@ import model.*;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class Commodities {
     public static void main(String[] args) {
         try {
             BlizzardRestClient blizzardRestClient = new BlizzardRestClient();
             CommoditiesResponse response = blizzardRestClient.fetchCommodities();
-//            CommoditiesResponse response = getMockCommodities();
+            //CommoditiesResponse response = getMockCommodities();
             HashMap<Long, List<Auction>> items = buildItemsMap(response);
 
-            CheapestItem cheapestItem = findCheapestItem(items);
-            String cheapestItemName = blizzardRestClient.fetchItemName(cheapestItem);
-            cheapestItem.setName(cheapestItemName);
-            System.out.println(cheapestItem);
+            ArrayList<CheapestItem> cheapestItemList = findCheapestItems(items);
+            blizzardRestClient.fetchItemName(cheapestItemList);
+            System.out.println(cheapestItemList);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -40,9 +36,10 @@ public class Commodities {
         return items;
     }
 
-    private static CheapestItem findCheapestItem(HashMap<Long, List<Auction>> items) {
+    private static ArrayList<CheapestItem> findCheapestItems(HashMap<Long, List<Auction>> items) {
         long cheapestTotalPrice = Long.MAX_VALUE;
         CheapestItem cheapestItem = null;
+        ArrayList<CheapestItem> cheapestItemsList= new ArrayList<>();
 
         Set<Long> keys = items.keySet();
         for (long key : keys) { //go through each commodity item on the auction house
@@ -61,12 +58,10 @@ public class Commodities {
                         itemTotalQuantity,
                         itemTotalPrice
                 );
-//                List<CheapestItem> cheapestItemList = new ArrayList<>();
-//                cheapestItemList.add(cheapestItem); //todo list of cheapest items
-
+                cheapestItemsList.add(cheapestItem);
             }
         }
-        return cheapestItem;
+        return cheapestItemsList;
     }
 
     private static CommoditiesResponse getMockCommodities() {
@@ -77,5 +72,15 @@ public class Commodities {
             e.printStackTrace();
             throw new RuntimeException(e);
         }
+    }
+    private static List<CheapestItem> sortListOfCheapestItems(ArrayList<CheapestItem> cheapestItemsList) {
+        Comparator<CheapestItem> totalPriceComparator = new Comparator<CheapestItem>() {
+            @Override
+            public int compare(CheapestItem o1, CheapestItem o2) {
+                return Long.compare(o1.getTotalPrice(), o2.getTotalPrice());
+            }
+        };
+        cheapestItemsList.sort(totalPriceComparator);
+        return cheapestItemsList;
     }
 }
