@@ -9,8 +9,8 @@ public class Commodities {
     public static void main(String[] args) {
         try {
             BlizzardRestClient blizzardRestClient = new BlizzardRestClient();
-            CommoditiesResponse response = blizzardRestClient.fetchCommodities();
-            //CommoditiesResponse response = getMockCommodities();
+            //CommoditiesResponse response = blizzardRestClient.fetchCommodities();
+            CommoditiesResponse response = getMockCommodities();
             HashMap<Long, List<Auction>> items = buildItemsMap(response);
 
             ArrayList<CheapestItem> cheapestItemList = findCheapestItems(items);
@@ -78,7 +78,7 @@ public class Commodities {
         }
     }
 
-    private static List<CheapestItem> leaveTopTenCheapestItems(ArrayList<CheapestItem> cheapestItemsList) {
+    private static void leaveTopTenCheapestItems(ArrayList<CheapestItem> cheapestItemsList) {
         Comparator<CheapestItem> totalPriceComparator = new Comparator<CheapestItem>() {
             @Override
             public int compare(CheapestItem o1, CheapestItem o2) {
@@ -89,14 +89,13 @@ public class Commodities {
         for (int i = cheapestItemsList.size() - 1; i >= 10; i--) {
             cheapestItemsList.remove(i);
         }
-
-        return cheapestItemsList;
     }
 
     private static void printListOfItems(ArrayList<CheapestItem> cheapestItemsList) throws IOException {
         BlizzardRestClient blizzardRestClient = new BlizzardRestClient();
         for (CheapestItem currentItem : cheapestItemsList) {
-            System.out.println(currentItem);
+            int number = cheapestItemsList.indexOf(currentItem) + 1;
+            System.out.println("#" + number + " " + currentItem);
         }
     }
 }
