@@ -35,13 +35,14 @@ public class BlizzardRestClient {
         return response;
     }
 
-    public void setItemName(CheapestItem cheapestItem) throws IOException {
-            long id = cheapestItem.getId();
-            String itemApi = String.format("https://eu.api.blizzard.com/data/wow/item/%d?namespace=static-eu&locale=en_US&access_token=%s", id, token);
-            URL itemUrl = new URL(itemApi); //todo read about url components
-            HttpURLConnection itemConnection = (HttpURLConnection) itemUrl.openConnection();
-            ItemResponse itemResponse = objectMapper.readValue(itemConnection.getInputStream(), ItemResponse.class);
-            cheapestItem.setName(itemResponse.getName());
+    public String fetchItemName(CheapestItem cheapestItem) throws IOException {
+        System.out.println(cheapestItem.getId());
+        String itemApi = String.format("https://us.api.blizzard.com/data/wow/item/%d?namespace=static-us&locale=en_US&access_token=%s", cheapestItem.getId(), token);
+        URL itemUrl = new URL(itemApi); //todo read about url components
+        HttpURLConnection itemConnection = (HttpURLConnection) itemUrl.openConnection();
+
+        ItemResponse itemResponse = objectMapper.readValue(itemConnection.getInputStream(), ItemResponse.class);
+        return itemResponse.getName();
     }
 
     public String getAccessToken() throws IOException, InterruptedException {
