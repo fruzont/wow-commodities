@@ -30,6 +30,6 @@ public class CheapestItem {
 
     public String toString() {
         Price price = new Price(totalPrice);
-        return "The cheapest item you can buy is \"" + name + "\".\nQuantity: " + quantity + "\nTotal Price: " + price;
+        return name + "; Quantity: " + quantity + "; Total Price: " + price;
     }
 }

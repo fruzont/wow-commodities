@@ -9,7 +9,6 @@ import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.ArrayList;
 import java.util.Base64;
 
 public class BlizzardRestClient {
@@ -36,15 +35,13 @@ public class BlizzardRestClient {
         return response;
     }
 
-    public void setCheapestItemNames(ArrayList<CheapestItem> cheapestItemsList) throws IOException {
-        for (CheapestItem currentCheapestItem : cheapestItemsList) {
-            long id = currentCheapestItem.getId();
+    public void setItemName(CheapestItem cheapestItem) throws IOException {
+            long id = cheapestItem.getId();
             String itemApi = String.format("https://eu.api.blizzard.com/data/wow/item/%d?namespace=static-eu&locale=en_US&access_token=%s", id, token);
             URL itemUrl = new URL(itemApi); //todo read about url components
             HttpURLConnection itemConnection = (HttpURLConnection) itemUrl.openConnection();
             ItemResponse itemResponse = objectMapper.readValue(itemConnection.getInputStream(), ItemResponse.class);
-            currentCheapestItem.setName(itemResponse.getName());
-        }
+            cheapestItem.setName(itemResponse.getName());
     }
 
     public String getAccessToken() throws IOException, InterruptedException {
