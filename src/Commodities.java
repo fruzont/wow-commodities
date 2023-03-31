@@ -14,7 +14,7 @@ public class Commodities {
             HashMap<Long, List<Auction>> items = buildItemsMap(response);
 
             ArrayList<CheapestItem> cheapestItemList = findCheapestItems(items);
-            sortTopTenCheapestItems(cheapestItemList);
+            leaveTopTenCheapestItems(cheapestItemList);
             for (CheapestItem currentItem : cheapestItemList) {
                 if (currentItem.getId() != 195359) {
                     String itemName = blizzardRestClient.fetchItemName(currentItem);
@@ -78,7 +78,7 @@ public class Commodities {
         }
     }
 
-    private static List<CheapestItem> sortTopTenCheapestItems(ArrayList<CheapestItem> cheapestItemsList) {
+    private static List<CheapestItem> leaveTopTenCheapestItems(ArrayList<CheapestItem> cheapestItemsList) {
         Comparator<CheapestItem> totalPriceComparator = new Comparator<CheapestItem>() {
             @Override
             public int compare(CheapestItem o1, CheapestItem o2) {
