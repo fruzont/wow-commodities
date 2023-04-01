@@ -1,6 +1,6 @@
 package model;
 
-public class CheapestItem {
+public class ItemResult {
     private String name;
     private final long id;
     private final long quantity;
@@ -14,7 +14,7 @@ public class CheapestItem {
         this.totalPrice = totalPrice;
     }
 
-    public CheapestItem(long id, long quantity, long totalPrice) {
+    public ItemResult(long id, long quantity, long totalPrice) {
         this.id = id;
         this.quantity = quantity;
         this.totalPrice = totalPrice;

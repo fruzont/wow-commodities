@@ -9,19 +9,14 @@ public class Commodities {
     public static void main(String[] args) {
         try {
             BlizzardRestClient blizzardRestClient = new BlizzardRestClient();
-            //CommoditiesResponse response = blizzardRestClient.fetchCommodities();
-            CommoditiesResponse response = getMockCommodities();
+            CommoditiesResponse response = blizzardRestClient.fetchCommodities();
+            //CommoditiesResponse response = getMockCommodities();
             HashMap<Long, List<Auction>> items = buildItemsMap(response);
 
-            ArrayList<CheapestItem> cheapestItemList = findCheapestItems(items);
-            leaveTopTenCheapestItems(cheapestItemList);
-            for (CheapestItem currentItem : cheapestItemList) {
-                if (currentItem.getId() != 195359) {
-                    String itemName = blizzardRestClient.fetchItemName(currentItem);
-                    currentItem.setName(itemName);
-                }
-            }
-            printListOfItems(cheapestItemList);
+            ArrayList<ItemResult> itemResultList = findCheapestItems(items);
+            ArrayList<ItemResult> topTenItemResults = filterTopTenCheapestItems(itemResultList);
+            setItemNames(topTenItemResults);
+            printListOfItems(topTenItemResults);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -42,10 +37,9 @@ public class Commodities {
         return items;
     }
 
-    private static ArrayList<CheapestItem> findCheapestItems(HashMap<Long, List<Auction>> items) {
-        long cheapestTotalPrice = Long.MAX_VALUE;
-        CheapestItem cheapestItem = null;
-        ArrayList<CheapestItem> cheapestItemsList = new ArrayList<>();
+    private static ArrayList<ItemResult> findCheapestItems(HashMap<Long, List<Auction>> items) {
+        ItemResult itemResult;
+        ArrayList<ItemResult> itemsListResult = new ArrayList<>();
 
         Set<Long> keys = items.keySet();
         for (long key : keys) { //go through each commodity item on the auction house
@@ -57,15 +51,14 @@ public class Commodities {
                 itemTotalQuantity += itemAuction.getQuantity();
                 itemTotalPrice += itemAuction.getQuantity() * itemAuction.getUnitPrice(); //add its price to the total sum
             }
-            cheapestTotalPrice = itemTotalPrice;
-            cheapestItem = new CheapestItem(
+            itemResult = new ItemResult(
                     key,
                     itemTotalQuantity,
                     itemTotalPrice
             );
-            cheapestItemsList.add(cheapestItem);
+            itemsListResult.add(itemResult);
         }
-        return cheapestItemsList;
+        return itemsListResult;
     }
 
     private static CommoditiesResponse getMockCommodities() {
@@ -78,24 +71,31 @@ public class Commodities {
         }
     }
 
-    private static void leaveTopTenCheapestItems(ArrayList<CheapestItem> cheapestItemsList) {
-        Comparator<CheapestItem> totalPriceComparator = new Comparator<CheapestItem>() {
-            @Override
-            public int compare(CheapestItem o1, CheapestItem o2) {
-                return Long.compare(o1.getTotalPrice(), o2.getTotalPrice());
-            }
-        };
-        cheapestItemsList.sort(totalPriceComparator);
-        for (int i = cheapestItemsList.size() - 1; i >= 10; i--) {
-            cheapestItemsList.remove(i);
+    private static ArrayList<ItemResult> filterTopTenCheapestItems(ArrayList<ItemResult> itemsListResult) {
+        Comparator<ItemResult> totalPriceComparator = (o1, o2) -> Long.compare(o1.getTotalPrice(), o2.getTotalPrice());
+        itemsListResult.sort(totalPriceComparator);
+        ArrayList<ItemResult> topTenItemResults = new ArrayList<>();
+
+        for (int i = 0; i < 10; i++) {
+            topTenItemResults.add(itemsListResult.get(i));
+        }
+        return topTenItemResults;
+    }
+
+    private static void printListOfItems(ArrayList<ItemResult> itemsListResult) {
+        for (ItemResult currentItem : itemsListResult) {
+            int number = itemsListResult.indexOf(currentItem) + 1;
+            System.out.println("#" + number + " " + currentItem);
         }
     }
 
-    private static void printListOfItems(ArrayList<CheapestItem> cheapestItemsList) throws IOException {
+    private static void setItemNames(ArrayList<ItemResult> topTenItemResults) throws IOException {
         BlizzardRestClient blizzardRestClient = new BlizzardRestClient();
-        for (CheapestItem currentItem : cheapestItemsList) {
-            int number = cheapestItemsList.indexOf(currentItem) + 1;
-            System.out.println("#" + number + " " + currentItem);
+        for (ItemResult currentItem : topTenItemResults) {
+            if (currentItem.getId() != 195359) {
+                String itemName = blizzardRestClient.fetchItemName(currentItem);
+                currentItem.setName(itemName);
+            }
         }
     }
 }

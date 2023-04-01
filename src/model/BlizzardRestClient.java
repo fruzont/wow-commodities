@@ -35,8 +35,8 @@ public class BlizzardRestClient {
         return response;
     }
 
-    public String fetchItemName(CheapestItem cheapestItem) throws IOException {
-        String itemApi = String.format("https://us.api.blizzard.com/data/wow/item/%d?namespace=static-us&locale=en_US&access_token=%s", cheapestItem.getId(), token);
+    public String fetchItemName(ItemResult itemResult) throws IOException {
+        String itemApi = String.format("https://us.api.blizzard.com/data/wow/item/%d?namespace=static-us&locale=en_US&access_token=%s", itemResult.getId(), token);
         URL itemUrl = new URL(itemApi); //todo read about url components
         HttpURLConnection itemConnection = (HttpURLConnection) itemUrl.openConnection();
 
