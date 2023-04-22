@@ -1,4 +1,4 @@
-package model;
+package com.commodities.model;
 
 public class ItemResult {
     private String name;

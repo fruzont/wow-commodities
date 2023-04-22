@@ -1,5 +1,8 @@
-package com.commodities.model;
+package com.commodities;
 
+import com.commodities.model.CommoditiesResponse;
+import com.commodities.model.ItemResponse;
+import com.commodities.model.ItemResult;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;

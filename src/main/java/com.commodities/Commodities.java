@@ -1,5 +1,7 @@
+package com.commodities;
+
+import com.commodities.model.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import model.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -92,10 +94,8 @@ public class Commodities {
     private static void setItemNames(ArrayList<ItemResult> topTenItemResults) throws IOException {
         BlizzardRestClient blizzardRestClient = new BlizzardRestClient();
         for (ItemResult currentItem : topTenItemResults) {
-            if (currentItem.getId() != 195359) {
                 String itemName = blizzardRestClient.fetchItemName(currentItem);
                 currentItem.setName(itemName);
-            }
         }
     }
 }
