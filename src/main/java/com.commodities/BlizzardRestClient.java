@@ -30,7 +30,7 @@ public class BlizzardRestClient {
         final String API_URL = String.format("https://eu.api.blizzard.com/data/wow/auctions/commodities?namespace=dynamic-eu&locale=en_US&access_token=%s", token);
         URL url = new URL(API_URL);
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-        connection.setRequestMethod("GET"); //todo read about request methods
+        connection.setRequestMethod("GET");
 
         CommoditiesResponse response = objectMapper.readValue(connection.getInputStream(), CommoditiesResponse.class);
         connection.disconnect();
@@ -40,7 +40,7 @@ public class BlizzardRestClient {
 
     public String fetchItemName(ItemResult itemResult) throws IOException {
         String itemApi = String.format("https://us.api.blizzard.com/data/wow/item/%d?namespace=static-us&locale=en_US&access_token=%s", itemResult.getId(), token);
-        URL itemUrl = new URL(itemApi); //todo read about url components
+        URL itemUrl = new URL(itemApi);
         HttpURLConnection itemConnection = (HttpURLConnection) itemUrl.openConnection();
 
         ItemResponse itemResponse = objectMapper.readValue(itemConnection.getInputStream(), ItemResponse.class);
