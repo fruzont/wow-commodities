@@ -39,4 +39,4 @@ If you want to test with the included sample payload instead of the live API, th
 
 ## Why it existed
 
-The original use case was simple: find cheap cross-realm commodity listings so gold could be moved between realms by buying and re-listing those items with a friend. It was a narrow little utility for a very specific auction-house quirk, and that is exactly why I liked it enough to build it.
+The original use case was simple: find cheap cross-realm commodity listings so gold could be moved between realms by buying and re-listing those items with a friend. It was a narrow little utility for a very specific auction-house quirk..
