@@ -48,8 +48,8 @@ public class BlizzardRestClient {
     }
 
     public String getAccessToken() throws IOException, InterruptedException {
-        String clientId = "";
-        String clientSecret = "";
+        String clientId = readRequiredSetting("BLIZZARD_CLIENT_ID");
+        String clientSecret = readRequiredSetting("BLIZZARD_CLIENT_SECRET");
 
         String authString = clientId + ":" + clientSecret;
         String base64AuthString = Base64.getEncoder().encodeToString(authString.getBytes());
@@ -67,5 +67,19 @@ public class BlizzardRestClient {
                 .split(",")[0]
                 .split(":")[1]
                 .replaceAll("\"", "");
+    }
+
+    private String readRequiredSetting(String key) {
+        String value = System.getenv(key);
+
+        if (value == null || value.isBlank()) {
+            value = System.getProperty(key);
+        }
+
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException("Missing required setting: " + key);
+        }
+
+        return value;
     }
 }
